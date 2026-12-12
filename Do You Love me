@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Do You Love Me? ❤️</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#ff758c,#ff7eb3,#ffc3a0);
+}
+
+.card {
+  width: 90%;
+  max-width: 380px;
+  padding: 35px 20px;
+  text-align: center;
+  background: white;
+  border-radius: 25px;
+  box-shadow: 0 10px 40px #0003;
+  z-index: 2;
+}
+
+.emoji {
+  font-size: 90px;
+  animation: bounce 1s infinite alternate;
+}
+
+@keyframes bounce {
+  to { transform: translateY(-12px); }
+}
+
+h1 {
+  color: #ff4081;
+  font-size: 30px;
+}
+
+p {
+  color: #666;
+  font-size: 18px;
+}
+
+button {
+  border: none;
+  border-radius: 30px;
+  padding: 13px 30px;
+  margin: 12px 6px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#yes {
+  background: #ff4081;
+  color: white;
+}
+
+#no {
+  background: #333;
+  color: white;
+}
+
+#result {
+  color: #ff4081;
+  font-size: 22px;
+  font-weight: bold;
+  margin-top: 20px;
+}
+
+.heart {
+  position: absolute;
+  bottom: -50px;
+  font-size: 25px;
+  animation: float 5s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes float {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <div class="emoji" id="emoji">🥺❤️</div>
+
+  <h1>Do You Love Me? 💗</h1>
+
+  <p id="question">
+    Please tell me honestly! 🥹
+  </p>
+
+  <button id="yes" onclick="yesClick()">
+    YES ❤️
+  </button>
+
+  <button id="no" onclick="noClick()">
+    NO 😜
+  </button>
+
+  <div id="result"></div>
+
+</div>
+
+<script>
+
+function yesClick() {
+  document.getElementById("emoji").innerHTML = "😍💖";
+  document.getElementById("question").innerHTML =
+  "Awww! That's so sweet! 🥰";
+
+  document.getElementById("result").innerHTML =
+  "Love You Too! ❤️😘";
+
+  document.getElementById("yes").style.display = "none";
+  document.getElementById("no").style.display = "none";
+
+  for(let i=0;i<30;i++) {
+    setTimeout(createHeart,i*100);
+  }
+}
+
+function noClick() {
+  const btn = document.getElementById("no");
+
+  btn.style.position = "fixed";
+
+  btn.style.left =
+  Math.random() * (window.innerWidth - btn.offsetWidth) + "px";
+
+  btn.style.top =
+  Math.random() * (window.innerHeight - btn.offsetHeight) + "px";
+}
+
+function createHeart() {
+  const heart = document.createElement("div");
+
+  heart.className = "heart";
+  heart.innerHTML = ["❤️","💖","💕","💗","💘"][
+    Math.floor(Math.random()*5)
+  ];
+
+  heart.style.left = Math.random()*100 + "vw";
+  heart.style.animationDuration =
+  (2+Math.random()*3) + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(()=>heart.remove(),5000);
+}
+
+setInterval(createHeart,500);
+
+</script>
+
+</body>
+</html>
